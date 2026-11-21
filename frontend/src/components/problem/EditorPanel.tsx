@@ -1,7 +1,7 @@
 import Editor, { type BeforeMount } from "@monaco-editor/react";
 import { useCallback } from "react";
-import { Button } from "../ui/Button";
-import { SelectField } from "../ui/Field";
+import { Button } from "@/components/ui/Button";
+import { SelectField } from "@/components/ui/Field";
 
 const LANG_MAP: Record<string, string> = {
   javascript: "javascript", typescript: "typescript", python: "python", python3: "python",

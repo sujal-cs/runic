@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import ProfileSummary from "../components/profile/ProfileSummary";
-import SubmissionHistory from "../components/profile/SubmissionHistory";
-import type { SubmissionHistoryItem } from "../components/profile/SubmissionHistory";
-import { Card } from "../components/ui/Card";
-import { useAuth } from "../context/AuthContext";
-import { api } from "../lib/api";
+import ProfileSummary from "@/components/profile/ProfileSummary";
+import SubmissionHistory from "@/components/profile/SubmissionHistory";
+import type { SubmissionHistoryItem } from "@/components/profile/SubmissionHistory";
+import { Card } from "@/components/ui/Card";
+import { useAuth } from "@/context/AuthContext";
+import { api } from "@/lib/api";
 
 export default function ProfilePage() {
   const { user } = useAuth();

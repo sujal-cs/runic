@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Brand from "./Brand";
+import Brand from "@/components/Brand";
 
 const REPO_URL = "https://github.com/sujal-cs/runic";
 

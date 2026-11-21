@@ -1,5 +1,5 @@
-import { Button } from "./ui/Button";
-import { SelectField } from "./ui/Field";
+import { Button } from "@/components/ui/Button";
+import { SelectField } from "@/components/ui/Field";
 
 interface PaginationProps {
   page: number;

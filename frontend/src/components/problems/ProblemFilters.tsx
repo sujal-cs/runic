@@ -1,5 +1,5 @@
-import { TextInput, SelectField } from "../ui/Field";
-import { Card } from "../ui/Card";
+import { TextInput, SelectField } from "@/components/ui/Field";
+import { Card } from "@/components/ui/Card";
 
 interface ProblemFiltersProps {
   query: string;

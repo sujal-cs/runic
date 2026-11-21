@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { Badge } from "../ui/Badge";
-import { Button } from "../ui/Button";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 
 interface ProblemWorkspaceHeaderProps {
   frontendId: string;

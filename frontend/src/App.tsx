@@ -1,13 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { ThemeProvider } from "./context/ThemeContext";
-import { AuthProvider } from "./context/AuthContext";
-import Layout from "./components/Layout";
-import LandingPage from "./pages/LandingPage";
-import ProblemListPage from "./pages/ProblemListPage";
-import ProblemDetailPage from "./pages/ProblemDetailPage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import ProfilePage from "./pages/ProfilePage";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { AuthProvider } from "@/context/AuthContext";
+import Layout from "@/components/Layout";
+import LandingPage from "@/pages/LandingPage";
+import ProblemListPage from "@/pages/ProblemListPage";
+import ProblemDetailPage from "@/pages/ProblemDetailPage";
+import LoginPage from "@/pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
+import ProfilePage from "@/pages/ProfilePage";
 
 // Top-level composition: theme + auth providers, then routed pages inside the
 // shared layout shell.

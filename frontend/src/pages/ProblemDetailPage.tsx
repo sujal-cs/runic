@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { api } from "../lib/api";
-import { useAuth } from "../context/AuthContext";
-import { useTheme } from "../context/ThemeContext";
-import ResizableSplit from "../components/problem/ResizableSplit";
-import DescriptionPanel from "../components/problem/DescriptionPanel";
-import EditorPanel from "../components/problem/EditorPanel";
-import TestCasePanel from "../components/problem/TestCasePanel";
-import ProblemWorkspaceHeader from "../components/problem/ProblemWorkspaceHeader";
-import VerdictBanner from "../components/problem/VerdictBanner";
+import { api } from "@/lib/api";
+import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+import ResizableSplit from "@/components/problem/ResizableSplit";
+import DescriptionPanel from "@/components/problem/DescriptionPanel";
+import EditorPanel from "@/components/problem/EditorPanel";
+import TestCasePanel from "@/components/problem/TestCasePanel";
+import ProblemWorkspaceHeader from "@/components/problem/ProblemWorkspaceHeader";
+import VerdictBanner from "@/components/problem/VerdictBanner";
 
 interface Problem {
   id: number;

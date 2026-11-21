@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
-import { useTheme } from "../context/ThemeContext";
-import { Button, LinkButton } from "./ui/Button";
-import { TextInput } from "./ui/Field";
-import Brand from "./Brand";
+import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { TextInput } from "@/components/ui/Field";
+import Brand from "@/components/Brand";
 
 function SearchIcon() {
   return (

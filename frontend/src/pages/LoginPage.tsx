@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import AuthCard from "../components/auth/AuthCard";
-import FormField from "../components/auth/FormField";
-import { Button } from "../components/ui/Button";
-import { TextInput } from "../components/ui/Field";
-import { useAuth } from "../context/AuthContext";
+import AuthCard from "@/components/auth/AuthCard";
+import FormField from "@/components/auth/FormField";
+import { Button } from "@/components/ui/Button";
+import { TextInput } from "@/components/ui/Field";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const { login } = useAuth();

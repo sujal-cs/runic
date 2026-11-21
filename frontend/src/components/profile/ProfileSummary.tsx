@@ -1,4 +1,4 @@
-import type { User } from "../../context/AuthContext";
+import type { User } from "@/context/AuthContext";
 
 interface ProfileSummaryProps {
   user: User;

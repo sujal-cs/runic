@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { Badge } from "../ui/Badge";
-import type { BadgeVariant } from "../ui/Badge";
-import { TableCell, TableHead, TableHeaderCell, TableShell } from "../ui/Table";
+import { Badge } from "@/components/ui/Badge";
+import type { BadgeVariant } from "@/components/ui/Badge";
+import { TableCell, TableHead, TableHeaderCell, TableShell } from "@/components/ui/Table";
 
 export interface ProblemListItem {
   id: number;

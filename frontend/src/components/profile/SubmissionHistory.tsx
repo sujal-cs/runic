@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Badge } from "../ui/Badge";
-import { TableCell, TableHead, TableHeaderCell, TableShell } from "../ui/Table";
+import { Badge } from "@/components/ui/Badge";
+import { TableCell, TableHead, TableHeaderCell, TableShell } from "@/components/ui/Table";
 
 export interface SubmissionHistoryItem {
   id: string;

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import PageHeader from "../components/PageHeader";
-import Pagination from "../components/Pagination";
-import ProblemFilters from "../components/problems/ProblemFilters";
-import ProblemTable, { type ProblemListItem } from "../components/problems/ProblemTable";
-import { Button } from "../components/ui/Button";
-import { Card } from "../components/ui/Card";
-import { api } from "../lib/api";
+import PageHeader from "@/components/PageHeader";
+import Pagination from "@/components/Pagination";
+import ProblemFilters from "@/components/problems/ProblemFilters";
+import ProblemTable, { type ProblemListItem } from "@/components/problems/ProblemTable";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { api } from "@/lib/api";
 
 interface ProblemsResponse {
   problems: ProblemListItem[];
