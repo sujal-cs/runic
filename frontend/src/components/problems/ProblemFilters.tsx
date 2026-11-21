@@ -1,5 +1,6 @@
-import { TextInput, SelectField } from "@/components/ui/Field";
+import { TextInput } from "@/components/ui/Field";
 import { Card } from "@/components/ui/Card";
+import SelectMenu from "@/components/ui/SelectMenu";
 
 interface ProblemFiltersProps {
   query: string;
@@ -33,25 +34,37 @@ export default function ProblemFilters({
         onChange={(event) => onQueryChange(event.target.value)}
         className="sm:col-span-2 lg:col-span-1"
       />
-      <SelectField
-        aria-label="Difficulty"
+      <SelectMenu
+        ariaLabel="Difficulty"
         value={difficulty}
-        onChange={(event) => onDifficultyChange(event.target.value)}
-      >
-        <option value="">All difficulties</option>
-        <option value="Easy">Easy</option>
-        <option value="Medium">Medium</option>
-        <option value="Hard">Hard</option>
-      </SelectField>
-      <SelectField aria-label="Tag" value={tag} onChange={(event) => onTagChange(event.target.value)}>
-        <option value="">All tags</option>
-        {tags.map((value) => <option key={value} value={value}>{value}</option>)}
-      </SelectField>
-      <SelectField aria-label="Sort order" value={sort} onChange={(event) => onSortChange(event.target.value)}>
-        <option value="id">Sort by #</option>
-        <option value="title">Sort by title</option>
-        <option value="difficulty">Sort by difficulty</option>
-      </SelectField>
+        onChange={onDifficultyChange}
+        options={[
+          { value: "", label: "All difficulties" },
+          { value: "Easy", label: "Easy" },
+          { value: "Medium", label: "Medium" },
+          { value: "Hard", label: "Hard" },
+        ]}
+      />
+      <SelectMenu
+        ariaLabel="Tag"
+        value={tag}
+        onChange={onTagChange}
+        options={[
+          { value: "", label: "All tags" },
+          ...tags.map((value) => ({ value, label: value })),
+        ]}
+        menuClassName="left-0 right-auto w-full min-w-[220px]"
+      />
+      <SelectMenu
+        ariaLabel="Sort order"
+        value={sort}
+        onChange={onSortChange}
+        options={[
+          { value: "id", label: "Sort by #" },
+          { value: "title", label: "Sort by title" },
+          { value: "difficulty", label: "Sort by difficulty" },
+        ]}
+      />
     </Card>
   );
 }

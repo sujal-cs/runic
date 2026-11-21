@@ -4,7 +4,7 @@ import type { LinkProps } from "react-router-dom";
 import { cn } from "@/lib/cn";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
-type ButtonSize = "sm" | "md";
+type ButtonSize = "sm" | "navbar" | "md";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "border-transparent bg-brand text-white hover:bg-brand-hover",
@@ -15,6 +15,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   sm: "h-8 px-3 text-xs",
+  navbar: "h-[34px] px-3.5 text-[13px]",
   md: "h-10 px-4 text-sm",
 };
 

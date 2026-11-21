@@ -208,7 +208,7 @@ export default function ProblemDetailPage() {
         difficulty={problem.difficulty}
         tags={problem.tags}
       />
-      <div className="min-h-[calc(100vh-9.5rem)] flex-1 p-3 md:h-[calc(100vh-9.5rem)] md:min-h-[480px] md:px-5 md:py-4">
+      <div className="flex-1 p-3 md:px-5 md:py-4">
         <ResizableSplit
           left={<DescriptionPanel problem={problem} />}
           right={

@@ -1,7 +1,7 @@
-import Editor, { type BeforeMount } from "@monaco-editor/react";
-import { useCallback } from "react";
+import Editor, { type BeforeMount, type OnMount } from "@monaco-editor/react";
+import { useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/Field";
+import SelectMenu from "@/components/ui/SelectMenu";
 
 const LANG_MAP: Record<string, string> = {
   javascript: "javascript", typescript: "typescript", python: "python", python3: "python",
@@ -25,6 +25,36 @@ interface Props {
 }
 
 export default function EditorPanel({ languages, language, onLanguageChange, code, onCodeChange, onRun, onSubmit, running, submitting, theme }: Props) {
+  const shellRef = useRef<HTMLDivElement>(null);
+  const wheelCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => wheelCleanupRef.current?.(), []);
+
+  const handleMount = useCallback<OnMount>((editor, _monaco) => {
+    wheelCleanupRef.current?.();
+    const domNode = editor.getDomNode();
+    if (!domNode) return;
+
+    const onWheel = (event: WheelEvent) => {
+      if (window.matchMedia("(min-width: 768px)").matches === false) return;
+
+      const scrollTop = editor.getScrollTop();
+      const scrollHeight = editor.getScrollHeight();
+      const viewportHeight = editor.getLayoutInfo().height;
+      const atTop = scrollTop <= 1;
+      const atBottom = scrollTop + viewportHeight >= scrollHeight - 1;
+
+      if ((event.deltaY < 0 && atTop) || (event.deltaY > 0 && atBottom)) {
+        event.preventDefault();
+        event.stopPropagation();
+        window.scrollBy({ top: event.deltaY, behavior: "auto" });
+      }
+    };
+
+    domNode.addEventListener("wheel", onWheel, { capture: true, passive: false });
+    wheelCleanupRef.current = () => domNode.removeEventListener("wheel", onWheel, true);
+  }, []);
+
   // Register matching editor themes so Monaco inherits the page palette instead
   // of falling back to the stock vs-dark/light scales.
   const beforeMount = useCallback<BeforeMount>((monaco) => {
@@ -77,28 +107,27 @@ export default function EditorPanel({ languages, language, onLanguageChange, cod
   }, []);
 
   return (
-    <div className="flex min-h-[220px] min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-stroke bg-surface">
+    <div className="flex h-[min(58vh,560px)] min-h-[300px] min-w-0 shrink-0 flex-col overflow-hidden rounded-card border border-stroke bg-surface md:h-[520px]">
       <div className="flex shrink-0 items-center gap-2 border-b border-stroke px-3 py-2">
-        <SelectField
-          className="h-8 w-auto min-w-32 rounded-full bg-surface px-3 text-xs"
-          aria-label="Language"
+        <SelectMenu
+          ariaLabel="Language"
           value={language}
-          onChange={(e) => onLanguageChange(e.target.value)}
-        >
-          {languages.map((l) => (
-            <option key={l} value={l}>{l}</option>
-          ))}
-        </SelectField>
+          onChange={onLanguageChange}
+          options={languages.map((languageName) => ({ value: languageName, label: languageName }))}
+          className="w-auto min-w-32"
+          buttonClassName="h-8 min-w-32 rounded-full bg-surface px-3 text-xs"
+          menuClassName="left-0 right-auto w-44"
+        />
         <div className="flex-1" />
-        <Button size="sm" onClick={onRun} disabled={running}>
+        <Button size="sm" className="min-w-[68px]" onClick={onRun} disabled={running}>
           {running ? "Running…" : "Run"}
         </Button>
-        <Button variant="primary" size="sm" onClick={onSubmit} disabled={submitting}>
+        <Button variant="primary" size="sm" className="min-w-[76px]" onClick={onSubmit} disabled={submitting}>
           {submitting ? "Submitting…" : "Submit"}
         </Button>
       </div>
 
-      <div className="min-h-0 flex-1">
+      <div ref={shellRef} className="min-h-0 flex-1">
         <Editor
           height="100%"
           language={LANG_MAP[language] || "javascript"}
@@ -106,6 +135,7 @@ export default function EditorPanel({ languages, language, onLanguageChange, cod
           onChange={(v) => onCodeChange(v || "")}
           theme={theme === "dark" ? "runic-dark" : "runic-light"}
           beforeMount={beforeMount}
+          onMount={handleMount}
           options={{
             fontFamily: FONT_STACK,
             fontSize: 13.5,

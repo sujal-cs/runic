@@ -12,7 +12,7 @@ interface Props {
 export default function TestCasePanel({ testCases, results, selectedCase, onSelect, summary }: Props) {
   if (testCases.length === 0) {
     return (
-      <div className="flex h-[36%] min-h-[180px] shrink-0 items-center justify-center rounded-card border border-stroke bg-surface p-4 text-sm text-ink-subtle">
+      <div className="flex h-[260px] shrink-0 items-center justify-center rounded-card border border-stroke bg-surface p-4 text-sm text-ink-subtle md:h-[280px]">
         No test cases available.
       </div>
     );
@@ -22,7 +22,7 @@ export default function TestCasePanel({ testCases, results, selectedCase, onSele
   const active = testCases[selectedCase];
 
   return (
-    <div className="flex h-[36%] min-h-[180px] min-w-0 shrink-0 flex-col overflow-hidden rounded-card border border-stroke bg-surface">
+    <div className="flex h-[260px] min-w-0 shrink-0 flex-col overflow-hidden rounded-card border border-stroke bg-surface md:h-[280px]">
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-stroke px-4 py-3">
         <h3 className="font-heading text-sm font-bold text-ink">Test cases</h3>
         {summary && <span className="max-w-[65%] truncate text-xs text-ink-subtle">{summary}</span>}

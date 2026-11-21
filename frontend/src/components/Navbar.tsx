@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { LinkButton } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/Field";
 import Brand from "@/components/Brand";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import { useCallback } from "react";
 
 function SearchIcon() {
   return (
@@ -17,12 +19,12 @@ function SearchIcon() {
 
 function ThemeIcon({ theme }: { theme: "light" | "dark" }) {
   return theme === "dark" ? (
-    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+    <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
     </svg>
   ) : (
-    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" />
     </svg>
   );
@@ -34,6 +36,19 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const [query, setQuery] = useState("");
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const confirmLogout = useCallback(async () => {
+    setLoggingOut(true);
+    try {
+      await logout();
+      setLogoutOpen(false);
+      navigate("/");
+    } finally {
+      setLoggingOut(false);
+    }
+  }, [logout, navigate]);
 
   const search = (event: React.FormEvent) => {
     event.preventDefault();
@@ -77,46 +92,63 @@ export default function Navbar() {
             </span>
           </form>
 
-          <Button
+          <button
             type="button"
-            variant="secondary"
-            size="sm"
-            className="size-[34px] rounded-control p-0"
+            className="grid size-[34px] shrink-0 place-items-center rounded-control border border-stroke-strong bg-surface-muted text-ink transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             onClick={toggle}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
             <ThemeIcon theme={theme} />
-          </Button>
+          </button>
 
           {user ? (
-            <div className="inline-flex items-center gap-2 rounded-full border border-stroke bg-surface-muted py-1 pl-3 pr-1 text-xs font-medium text-ink-secondary">
-              <span className="max-w-28 truncate max-sm:hidden">{user.username}</span>
-              <Button
+            <div className="flex h-[34px] items-center rounded-full border border-stroke bg-surface-muted pl-1 pr-1">
+              <Link
+                to="/profile"
+                className="flex h-full min-w-0 items-center gap-2 rounded-full pr-1.5"
+                aria-label={`View ${user.username}'s profile`}
+              >
+                <span
+                  className="grid size-[26px] shrink-0 place-items-center rounded-full bg-brand/15 text-[11px] font-bold uppercase leading-none text-brand"
+                  aria-hidden="true"
+                >
+                  {user.username.slice(0, 1)}
+                </span>
+                <span className="max-w-24 truncate text-[13px] font-medium text-ink max-sm:hidden">
+                  {user.username}
+                </span>
+              </Link>
+              <button
                 type="button"
-                variant="ghost"
-                size="sm"
-                className="size-7 rounded-full p-0"
+                className="grid size-[26px] shrink-0 place-items-center rounded-full text-ink-subtle transition-colors hover:bg-danger/10 hover:text-danger"
                 title="Log out"
                 aria-label="Log out"
-                onClick={async () => {
-                  await logout();
-                  navigate("/");
-                }}
+                onClick={() => setLogoutOpen(true)}
               >
                 <svg className="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M15 4h4v16h-4" />
                   <path d="M10 8l-4 4 4 4M6 12h11" />
                 </svg>
-              </Button>
+              </button>
             </div>
           ) : (
             <>
-              <LinkButton to="/login" variant="ghost" size="sm">Sign in</LinkButton>
-              <LinkButton to="/register" variant="primary" size="sm">Get started</LinkButton>
+              <LinkButton to="/login" variant="ghost" size="navbar" className="max-sm:px-2.5">Sign in</LinkButton>
+              <LinkButton to="/register" variant="primary" size="navbar" className="max-sm:px-2.5">Get started</LinkButton>
             </>
           )}
         </div>
       </div>
+      <ConfirmDialog
+        open={logoutOpen}
+        title="Log out of Runic?"
+        description="Your saved submissions and progress will remain available when you sign back in."
+        confirmLabel={loggingOut ? "Logging out…" : "Log out"}
+        cancelLabel="Stay signed in"
+        busy={loggingOut}
+        onConfirm={() => void confirmLogout()}
+        onCancel={() => setLogoutOpen(false)}
+      />
     </header>
   );
 }

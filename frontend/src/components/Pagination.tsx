@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/Field";
+import SelectMenu from "@/components/ui/SelectMenu";
 
 interface PaginationProps {
   page: number;
@@ -59,18 +59,15 @@ export default function Pagination({
         {onPageSizeChange && (
           <label className="mr-2 inline-flex items-center gap-2">
             Per page:
-            <SelectField
-              className="h-8 w-[68px] px-2 text-xs"
-              aria-label={`${itemLabel} per page`}
-              value={pageSize}
-              onChange={(event) => onPageSizeChange(Number(event.target.value))}
-            >
-              {pageSizeOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </SelectField>
+            <SelectMenu
+              ariaLabel={`${itemLabel} per page`}
+              value={String(pageSize)}
+              onChange={(value) => onPageSizeChange(Number(value))}
+              options={pageSizeOptions.map((option) => ({ value: String(option), label: String(option) }))}
+              className="w-[68px]"
+              buttonClassName="h-8 px-2 text-xs"
+              menuClassName="left-0 right-auto w-[68px]"
+            />
           </label>
         )}
 

@@ -115,13 +115,6 @@ The `specs/` folder contains the project prompts, practices, and iteration notes
 - Frontend: http://localhost:5173
 - Backend: http://localhost:4000
 
-### Test from another device on your network
-
-The Vite development server listens on all network interfaces and proxies
-`/api` requests to the local backend. Start the stack with `npm run dev`, then
-open `http://<your-computer-ipv4>:5173` on a device connected to the same Wi-Fi.
-Allow port `5173` through your local firewall if the device cannot connect.
-
 ### Code execution
 
 Submitted code **never** runs inside the Express process. The API validates the

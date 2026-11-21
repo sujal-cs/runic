@@ -43,7 +43,7 @@ export default function ResizableSplit({ left, right, initialLeft = 45, min = 25
   return (
     <div
       ref={containerRef}
-      className="grid h-full min-h-0 grid-cols-1 md:grid-cols-[minmax(0,var(--left-width))_16px_minmax(0,var(--right-width))]"
+      className="grid h-auto grid-cols-1 md:h-[812px] md:min-h-0 md:grid-cols-[minmax(0,var(--left-width))_16px_minmax(0,var(--right-width))]"
       style={{
         "--left-width": `${leftWidth}fr`,
         "--right-width": `${100 - leftWidth}fr`,

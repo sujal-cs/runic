@@ -5,7 +5,7 @@ interface Problem {
 
 export default function DescriptionPanel({ problem }: { problem: Problem }) {
   return (
-    <div className="problem-description h-full overflow-y-auto rounded-card border border-stroke bg-surface p-5">
+    <div className="problem-description h-auto overflow-visible rounded-card border border-stroke bg-surface p-5 md:h-[812px] md:overflow-y-auto">
       <div dangerouslySetInnerHTML={{ __html: problem.description }} />
       {problem.constraints && problem.constraints.length > 0 && (
         <section className="mt-6 border-t border-stroke pt-4">
