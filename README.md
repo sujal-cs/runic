@@ -97,9 +97,33 @@ The `specs/` folder contains the project prompts, practices, and iteration notes
    ```bash
    npm run ingest -w backend
    ```
+   To add the licensed HumanEval-V visual coding tasks, download the pinned
+   dataset file, prepare all 253 records and diagrams, then import them:
+   ```bash
+   python3 -m pip install -r backend/src/scripts/requirements-humanEvalV.txt
+   curl -L --fail \
+     -o /tmp/humaneval-v-test.parquet \
+     https://huggingface.co/datasets/HumanEval-V/HumanEval-V-Benchmark/resolve/51d998ed8a0d7f4afe340a821b21cf685ad1a81b/data/test-00000-of-00001.parquet
+   python3 backend/src/scripts/prepareHumanEvalV.py --parquet /tmp/humaneval-v-test.parquet
+   npm run db:ingest:humaneval-v -w backend
+   ```
+   The importer stores the complete test harness and diagrams locally, and
+   extracts representative examples for the workspace. Each diagram appears
+   inline after its task description, and the API serves it from
+   `/api/problem-assets`. The source has no official difficulty ratings, so
+   difficulty labels use Codeforge's complexity rubric because the source has
+   no official ratings. Titles come from each task's own description, with
+   source variants identified consistently. The problem list and workspace use
+   persistent database IDs as unique numeric serials for these imported tasks.
+   Python and JavaScript submissions run against the original Python test
+   scripts in the isolated judge; JavaScript calls are bridged to Node.js
+   inside the same container. The Python image includes Node.js, pinned NumPy,
+   and Matplotlib. See
+   [`docs/humaneval-v-attribution.md`](docs/humaneval-v-attribution.md) for
+   source and license details.
 6. Prepare the judge:
    ```bash
-   npm run judge:images -w backend   # pull execution images
+   npm run judge:images -w backend   # build the Python/Node bridge image and pull the others
    docker version                    # the worker needs a reachable daemon
    ```
 7. Start development servers (API, frontend, and judge worker):

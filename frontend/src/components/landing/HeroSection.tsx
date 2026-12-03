@@ -12,7 +12,7 @@ function ArrowIcon() {
 // Opening panel: product positioning on the left, a code preview on the right.
 export default function HeroSection() {
   return (
-    <section className="grid items-center gap-8 overflow-hidden rounded-card border border-white/10 bg-gradient-to-br from-[#1b46d8] via-[#2558e9] to-brand p-6 shadow-panel sm:p-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:gap-10 lg:p-12">
+    <section className="hero-visual grid items-center gap-8 overflow-hidden rounded-card border border-white/10 p-6 shadow-panel sm:p-9 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)] lg:gap-10 lg:p-12">
       <div className="max-w-2xl">
         <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/85">
           Practice with focus

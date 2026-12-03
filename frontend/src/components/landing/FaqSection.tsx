@@ -2,7 +2,7 @@ const questions = [
   {
     question: "Which languages can I use?",
     answer:
-      "The editor includes JavaScript, Python, C, C++, Go, and Rust. JavaScript and Python support submissions; the other languages are available for Run.",
+      "The editor supports JavaScript and Python, and both can be run and submitted against the judge.",
   },
   {
     question: "Do I need an account?",

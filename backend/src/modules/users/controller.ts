@@ -2,7 +2,11 @@ import type { Request, Response } from "express";
 import { notFound } from "../../errors.js";
 import { asyncHandler } from "../../middleware/errorHandler.js";
 import { authenticatedUserId } from "../../middleware/auth.js";
-import { findUserByUsername, listUserSubmissionHistory } from "./service.js";
+import {
+  findUserByUsername,
+  getUserSubmissionActivity,
+  listUserSubmissionHistory,
+} from "./service.js";
 
 export const submissionHistory = asyncHandler(async (req: Request, res: Response) => {
   const rows = await listUserSubmissionHistory(authenticatedUserId(req));
@@ -17,6 +21,15 @@ export const submissionHistory = asyncHandler(async (req: Request, res: Response
       slug: row.slug,
       difficulty: row.difficulty,
     })),
+  });
+});
+
+export const submissionActivity = asyncHandler(async (req: Request, res: Response) => {
+  const activity = await getUserSubmissionActivity(authenticatedUserId(req));
+  res.json({
+    start_date: activity.startDate,
+    end_date: activity.endDate,
+    days: activity.days,
   });
 });
 

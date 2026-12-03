@@ -14,7 +14,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "ingest": "tsx src/scripts/ingestProblems.ts"
+    "ingest": "tsx src/scripts/ingestProblems.ts",
+    "db:ingest:humaneval-v": "tsx src/scripts/ingestHumanEvalV.ts",
+    "db:clean-tests": "tsx src/scripts/cleanTestCases.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

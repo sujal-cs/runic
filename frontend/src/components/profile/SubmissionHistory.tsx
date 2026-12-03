@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
+import LoadingState from "@/components/ui/LoadingState";
 import { TableCell, TableHead, TableHeaderCell, TableShell } from "@/components/ui/Table";
 
 export interface SubmissionHistoryItem {
@@ -38,7 +39,11 @@ export default function SubmissionHistory({ submissions, loading }: SubmissionHi
         </TableHead>
         <tbody>
           {loading ? (
-            <tr><TableCell className="py-8 text-center" colSpan={5}>Loading submissions…</TableCell></tr>
+            <tr>
+              <TableCell className="py-8 text-center" colSpan={5}>
+                <LoadingState label="Loading submissions…" className="justify-center" />
+              </TableCell>
+            </tr>
           ) : submissions.length === 0 ? (
             <tr>
               <TableCell className="py-8 text-center" colSpan={5}>

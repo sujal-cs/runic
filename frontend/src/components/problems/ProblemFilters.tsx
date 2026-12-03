@@ -43,6 +43,7 @@ export default function ProblemFilters({
           { value: "Easy", label: "Easy" },
           { value: "Medium", label: "Medium" },
           { value: "Hard", label: "Hard" },
+          { value: "Unrated", label: "Unrated" },
         ]}
       />
       <SelectMenu

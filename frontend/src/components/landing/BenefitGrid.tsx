@@ -38,12 +38,12 @@ function ProgressIcon() {
 const benefits = [
   {
     title: "A clear place to start",
-    description: "Curated problems across Easy, Medium, and Hard help you find your next challenge.",
+    description: "Problem sets across Easy, Medium, and Hard help you find your next challenge.",
     icon: <ProblemIcon />,
   },
   {
     title: "Code your way",
-    description: "Practice in JavaScript, Python, C, C++, Go, or Rust with a real code editor.",
+    description: "Practice in JavaScript or Python with a real code editor.",
     icon: <CodeIcon />,
   },
   {
@@ -79,8 +79,8 @@ export default function BenefitGrid() {
         ))}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Badge>30 curated problems</Badge>
-        <Badge>6 languages</Badge>
+        <Badge>Easy, Medium &amp; Hard</Badge>
+        <Badge>JavaScript &amp; Python</Badge>
         <Badge>Saved progress</Badge>
       </div>
     </section>

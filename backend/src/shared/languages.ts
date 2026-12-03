@@ -17,6 +17,8 @@ export interface CommandSpec {
 
 export interface LanguageDefinition {
   id: string;
+  /** Display name for the editor's language picker. */
+  label: string;
   aliases: string[];
   extension: string;
   /** Container image used for every execution of this language. */
@@ -47,6 +49,7 @@ export const OUTPUT_DIR = "/out";
 export const LANGUAGES: LanguageDefinition[] = [
   {
     id: "javascript",
+    label: "JavaScript",
     aliases: [],
     extension: "js",
     image: env.judge.images.javascript,
@@ -62,6 +65,7 @@ export const LANGUAGES: LanguageDefinition[] = [
   },
   {
     id: "python3",
+    label: "Python 3",
     aliases: ["python"],
     extension: "py",
     image: env.judge.images.python3,
@@ -74,6 +78,7 @@ export const LANGUAGES: LanguageDefinition[] = [
   },
   {
     id: "cpp",
+    label: "C++",
     aliases: ["c++"],
     extension: "cpp",
     image: env.judge.images.cpp,
@@ -87,6 +92,7 @@ export const LANGUAGES: LanguageDefinition[] = [
   },
   {
     id: "c",
+    label: "C",
     aliases: [],
     extension: "c",
     image: env.judge.images.c,
@@ -100,6 +106,7 @@ export const LANGUAGES: LanguageDefinition[] = [
   },
   {
     id: "go",
+    label: "Go",
     aliases: ["golang"],
     extension: "go",
     image: env.judge.images.go,
@@ -113,6 +120,7 @@ export const LANGUAGES: LanguageDefinition[] = [
   },
   {
     id: "rust",
+    label: "Rust",
     aliases: [],
     extension: "rs",
     image: env.judge.images.rust,
@@ -138,4 +146,9 @@ export function resolveLanguage(language: string): LanguageDefinition | null {
 
 export function supportedLanguages(): string[] {
   return LANGUAGES.flatMap((definition) => [definition.id, ...definition.aliases]);
+}
+
+/** Languages the workspace can actually run and judge end to end. */
+export function judgeableLanguages(): { id: string; label: string }[] {
+  return LANGUAGES.filter((definition) => definition.judgeable).map(({ id, label }) => ({ id, label }));
 }

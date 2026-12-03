@@ -104,6 +104,35 @@
     box-sizing: border-box;
   }
 
+  * {
+    scrollbar-color: var(--border-strong) var(--surface-2);
+    scrollbar-width: thin;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--surface-2);
+    border-radius: 999px;
+    background: var(--border-strong);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--brand);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--surface-2);
+  }
+
   html,
   body,
   #root {
@@ -158,5 +187,159 @@
 
   ::selection {
     background: rgba(47, 107, 255, 0.35);
+  }
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-visual {
+  background-color: #2f6bff;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(27, 63, 190, 0.96),
+      rgba(37, 88, 233, 0.94) 56%,
+      rgba(47, 107, 255, 0.92)
+    ),
+    url("/runic-pattern.svg");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, min(58vw, 560px) auto;
+}
+
+@layer components {
+  .route-transition {
+    animation: route-enter 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .loading-spinner {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--brand);
+    border-radius: 9999px;
+    animation: loading-spin 700ms linear infinite;
+  }
+
+  .loading-spinner-button {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-color: currentColor;
+    border-right-color: transparent;
+    opacity: 0.8;
+  }
+
+  .activity-cell {
+    display: block;
+    border-radius: 2px;
+  }
+
+  .activity-months {
+    display: grid;
+    width: calc(100% - 2.25rem);
+    column-gap: clamp(1px, 0.3vw, 3px);
+    font-size: clamp(6px, 1vw, 10px);
+    line-height: 12px;
+  }
+
+  .activity-weekday-labels {
+    display: grid;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1.75rem;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    gap: clamp(1px, 0.3vw, 3px);
+    font-size: clamp(6px, 1vw, 10px);
+    line-height: 1;
+  }
+
+  .activity-plot {
+    position: relative;
+    min-width: 0;
+  }
+
+  .activity-grid {
+    display: grid;
+    align-items: start;
+    grid-auto-rows: min-content;
+    min-width: 0;
+    width: calc(100% - 2.25rem);
+    margin-left: 2.25rem;
+    gap: clamp(1px, 0.3vw, 3px);
+  }
+
+  .activity-week {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: clamp(1px, 0.3vw, 3px);
+  }
+
+  .activity-heat-cell {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .activity-legend-cell {
+    width: 0.7rem;
+    height: 0.7rem;
+    flex: none;
+  }
+
+  .activity-level-0 {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .activity-level-1 {
+    background: color-mix(in srgb, var(--success) 25%, var(--surface-2));
+  }
+
+  .activity-level-2 {
+    background: color-mix(in srgb, var(--success) 45%, var(--surface-2));
+  }
+
+  .activity-level-3 {
+    background: color-mix(in srgb, var(--success) 70%, var(--surface-2));
+  }
+
+  .activity-level-4 {
+    background: var(--success);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition,
+  .loading-spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .activity-weekday-labels {
+    display: none;
+  }
+
+  .activity-grid,
+  .activity-months {
+    width: 100%;
+    margin-left: 0;
   }
 }

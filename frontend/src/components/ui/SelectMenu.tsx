@@ -60,7 +60,7 @@ export default function SelectMenu({
           buttonClassName,
         )}
       >
-        <span className="truncate">{selected?.label}</span>
+        <span className="truncate">{selected?.label || value}</span>
         <svg
           className={cn("size-3.5 shrink-0 text-ink-subtle transition-transform", open && "rotate-180")}
           viewBox="0 0 24 24"
@@ -102,7 +102,7 @@ export default function SelectMenu({
                   : "text-ink-secondary hover:bg-surface-muted hover:text-ink",
               )}
             >
-              <span className="truncate">{option.label}</span>
+              <span className="truncate">{option.label || option.value}</span>
               {option.value === value && (
                 <svg className="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m4 12 5 5L20 6" />

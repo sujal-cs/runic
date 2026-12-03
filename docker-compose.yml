@@ -37,6 +37,7 @@ services:
       NODE_ENV: production
       JUDGE_WORK_DIR: ${JUDGE_WORK_DIR:-/var/lib/codeforge/jobs}
       JUDGE_CONCURRENCY: ${JUDGE_CONCURRENCY:-2}
+      JUDGE_IMAGE_PYTHON: ${JUDGE_IMAGE_PYTHON:-codeforge-python3-numpy:latest}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${JUDGE_WORK_DIR:-/var/lib/codeforge/jobs}:${JUDGE_WORK_DIR:-/var/lib/codeforge/jobs}

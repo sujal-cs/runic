@@ -36,7 +36,7 @@ export const env = {
     containerPrefix: process.env.JUDGE_CONTAINER_PREFIX || "codeforge-judge",
     images: {
       javascript: process.env.JUDGE_IMAGE_JAVASCRIPT || "node:22-alpine",
-      python3: process.env.JUDGE_IMAGE_PYTHON || "python:3.12-alpine",
+      python3: process.env.JUDGE_IMAGE_PYTHON || "codeforge-python3-numpy:latest",
       c: process.env.JUDGE_IMAGE_C || "gcc:13-bookworm",
       cpp: process.env.JUDGE_IMAGE_CPP || "gcc:13-bookworm",
       go: process.env.JUDGE_IMAGE_GO || "golang:1.22-alpine",

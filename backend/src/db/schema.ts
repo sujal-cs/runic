@@ -34,6 +34,7 @@ export const problems = pgTable(
     examples: jsonb("examples").notNull().default([]),
     constraints: jsonb("constraints").notNull().default([]),
     testCases: jsonb("test_cases").notNull().default([]),
+    judgeHarness: text("judge_harness"),
     codeSnippets: jsonb("code_snippets").notNull().default({}),
     tags: jsonb("tags").notNull().default([]),
     acceptanceRate: numeric("acceptance_rate"),

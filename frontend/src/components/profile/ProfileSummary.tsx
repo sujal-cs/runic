@@ -21,7 +21,7 @@ export default function ProfileSummary({
 
   return (
     <header className="mb-10 flex flex-wrap items-center gap-4 border-b border-stroke pb-6">
-      <span className="grid size-12 place-items-center rounded-full bg-brand/15 font-heading text-lg font-bold text-brand" aria-hidden="true">
+      <span className="grid size-12 place-items-center rounded-full bg-brand/15 font-heading text-lg font-bold text-brand capitalize" aria-hidden="true">
         {user.username.slice(0, 1)}
       </span>
       <div>

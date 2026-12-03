@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const session = require("express-session");
@@ -28,6 +29,14 @@ app.use(
 );
 app.use(express.json({ limit: "1mb" }));
 app.use(requestLogger);
+app.use(
+  "/api/problem-assets",
+  express.static(fileURLToPath(new URL("../public/problem-assets", import.meta.url)), {
+    dotfiles: "deny",
+    index: false,
+    fallthrough: false,
+  }),
+);
 
 // Sessions are persisted in Redis so authentication survives server restarts
 // and can scale horizontally later.

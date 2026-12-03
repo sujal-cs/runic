@@ -1,5 +1,6 @@
 import { db } from "../db/index.js";
 import { problems } from "../db/schema.js";
+import { cleanExpected, decodeEntities, normalizeTestCases } from "../shared/testCases.js";
 
 const LEETCODE_GRAPHQL = "https://leetcode.com/graphql";
 
@@ -53,15 +54,6 @@ const DETAIL_QUERY = `
   }
 `;
 
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, "\"")
-    .replace(/&#39;/g, "'");
-}
-
 function parseConstraints(html: string): string[] {
   // LeetCode wraps constraints in a <ul> following a "Constraints:" label.
   const match = html.match(/Constraints:<\/strong><\/p>\s*<ul>(.*?)<\/ul>/is);
@@ -69,18 +61,18 @@ function parseConstraints(html: string): string[] {
   return [...match[1].matchAll(/<li>(.*?)<\/li>/gis)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, "").trim()));
 }
 
-function parseExpectedOutputs(html: string): string[] {
+function parseExpectedOutputs(html: string): (string | null)[] {
   // LeetCode renders examples as paragraphs with "Output:" followed by a <code> value.
-  const outputs: string[] = [];
+  const outputs: (string | null)[] = [];
   const matches = [...html.matchAll(/Output:<\/strong>\s*<code>(.*?)<\/code>/gis)];
   for (const m of matches) {
-    outputs.push(m[1].replace(/<[^>]+>/g, "").trim());
+    outputs.push(cleanExpected(m[1].replace(/<[^>]+>/g, "").trim()));
   }
   if (outputs.length === 0) {
     const fallback = [...html.matchAll(/Output:<\/strong>\s*(.*?)(?:<\/p>|$)/gis)];
     for (const m of fallback) {
-      const val = m[1].replace(/<[^>]+>/g, "").trim();
-      if (val) outputs.push(val);
+      const val = cleanExpected(m[1].replace(/<[^>]+>/g, "").trim());
+      if (val !== null) outputs.push(val);
     }
   }
   return outputs;
@@ -103,7 +95,7 @@ function parseTestCases(exampleTestcases: string, metaData: string, html: string
     cases.push({ input: chunk.join("\n"), expected: expectedOutputs[caseIndex] ?? null });
     caseIndex++;
   }
-  return cases;
+  return normalizeTestCases(cases);
 }
 
 async function main() {

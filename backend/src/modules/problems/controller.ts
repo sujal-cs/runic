@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { notFound } from "../../errors.js";
 import { asyncHandler } from "../../middleware/errorHandler.js";
+import { judgeableLanguages } from "../../shared/languages.js";
 import {
   getProblemBySlug,
   listProblems,
@@ -36,6 +37,7 @@ function toDetail(problem: ProblemRecord) {
     constraints: problem.constraints,
     test_cases: problem.testCases,
     code_snippets: problem.codeSnippets,
+    judge_mode: problem.judgeHarness ? "harness" : "cases",
     tags: problem.tags,
     acceptance_rate: problem.acceptanceRate,
   };
@@ -61,6 +63,10 @@ export const list = asyncHandler(async (req: Request, res: Response) => {
 
 export const tags = asyncHandler(async (_req: Request, res: Response) => {
   res.json({ tags: await listTags() });
+});
+
+export const languages = asyncHandler(async (_req: Request, res: Response) => {
+  res.json({ languages: judgeableLanguages() });
 });
 
 export const getBySlug = asyncHandler(async (req: Request, res: Response) => {

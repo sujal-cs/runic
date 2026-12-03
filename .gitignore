@@ -3,3 +3,5 @@ dist/
 .env
 *.log
 .DS_Store
+backend/data/humaneval-v/
+backend/public/problem-assets/humaneval-v/*.png

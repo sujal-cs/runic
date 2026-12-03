@@ -1,13 +1,44 @@
+import { spawn } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { env } from "../config/env.js";
 import { LANGUAGES } from "../shared/languages.js";
 import { dockerAvailable, ensureImage } from "../worker/docker.js";
 
-// Pull every execution image the judge may need. Run this once after cloning
-// (or after changing a JUDGE_IMAGE_* variable) so the first submission does not
-// pay the download cost.
+const DEFAULT_PYTHON_IMAGE = "codeforge-python3-numpy:latest";
+const DOCKER = process.env.DOCKER_PATH || "docker";
+
+function buildDefaultPythonImage(): Promise<void> {
+  const dockerfile = fileURLToPath(
+    new URL("../../judge-images/python3-numpy.Dockerfile", import.meta.url),
+  );
+  const context = fileURLToPath(new URL("../../judge-images/", import.meta.url));
+
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      DOCKER,
+      ["build", "--tag", DEFAULT_PYTHON_IMAGE, "--file", dockerfile, context],
+      { stdio: "inherit" },
+    );
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`Docker image build exited with status ${code}`));
+    });
+  });
+}
+
+// Prepare execution images after cloning or changing a JUDGE_IMAGE_* variable.
 async function main(): Promise<void> {
   if (!(await dockerAvailable())) {
     console.error("Docker daemon is not reachable. Start Docker and retry.");
     process.exit(1);
+  }
+
+  if (env.judge.images.python3 === DEFAULT_PYTHON_IMAGE) {
+    console.log(
+      `Building ${DEFAULT_PYTHON_IMAGE} with Node.js, pinned NumPy, and Matplotlib runtime...`,
+    );
+    await buildDefaultPythonImage();
   }
 
   const images = [...new Set(LANGUAGES.map((definition) => definition.image))];

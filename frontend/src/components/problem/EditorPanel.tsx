@@ -1,6 +1,7 @@
 import Editor, { type BeforeMount, type OnMount } from "@monaco-editor/react";
 import { useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
+import LoadingState from "@/components/ui/LoadingState";
 import SelectMenu from "@/components/ui/SelectMenu";
 
 const LANG_MAP: Record<string, string> = {
@@ -12,7 +13,7 @@ const LANG_MAP: Record<string, string> = {
 const FONT_STACK = "'JetBrainsMono Nerd Font', 'JetBrainsMono NF', 'JetBrains Mono', 'Fira Code', monospace";
 
 interface Props {
-  languages: string[];
+  languages: Array<{ id: string; label: string }>;
   language: string;
   onLanguageChange: (l: string) => void;
   code: string;
@@ -113,22 +114,33 @@ export default function EditorPanel({ languages, language, onLanguageChange, cod
           ariaLabel="Language"
           value={language}
           onChange={onLanguageChange}
-          options={languages.map((languageName) => ({ value: languageName, label: languageName }))}
+          options={languages.map((option) => ({ value: option.id, label: option.label }))}
           className="w-auto min-w-32"
           buttonClassName="h-8 min-w-32 rounded-full bg-surface px-3 text-xs"
           menuClassName="left-0 right-auto w-44"
         />
         <div className="flex-1" />
         <Button size="sm" className="min-w-[68px]" onClick={onRun} disabled={running}>
-          {running ? "Running…" : "Run"}
+          {running ? (
+            <>
+              <span className="loading-spinner loading-spinner-button" aria-hidden="true" />
+              Running…
+            </>
+          ) : "Run"}
         </Button>
         <Button variant="primary" size="sm" className="min-w-[76px]" onClick={onSubmit} disabled={submitting}>
-          {submitting ? "Submitting…" : "Submit"}
+          {submitting ? (
+            <>
+              <span className="loading-spinner loading-spinner-button" aria-hidden="true" />
+              Submitting…
+            </>
+          ) : "Submit"}
         </Button>
       </div>
 
       <div ref={shellRef} className="min-h-0 flex-1">
         <Editor
+          loading={<LoadingState label="Loading editor…" className="h-full justify-center px-4" />}
           height="100%"
           language={LANG_MAP[language] || "javascript"}
           value={code}

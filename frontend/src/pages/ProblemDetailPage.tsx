@@ -9,6 +9,7 @@ import EditorPanel from "@/components/problem/EditorPanel";
 import TestCasePanel from "@/components/problem/TestCasePanel";
 import ProblemWorkspaceHeader from "@/components/problem/ProblemWorkspaceHeader";
 import VerdictBanner from "@/components/problem/VerdictBanner";
+import LoadingState from "@/components/ui/LoadingState";
 
 interface Problem {
   id: number;
@@ -18,10 +19,23 @@ interface Problem {
   difficulty: string;
   description: string;
   constraints: string[];
-  test_cases: { input: string; expected: string | null }[];
+  test_cases: { input: string; expected: string | null; note?: string }[];
   code_snippets: Record<string, string>;
+  judge_mode: "cases" | "harness";
   tags: string[];
 }
+
+interface LanguageOption {
+  id: string;
+  label: string;
+}
+
+// Shown until `/api/problems/languages` answers and used as a fallback if it
+// cannot be reached. It mirrors the judgeable languages in the backend.
+const FALLBACK_LANGUAGES: LanguageOption[] = [
+  { id: "javascript", label: "JavaScript" },
+  { id: "python3", label: "Python 3" },
+];
 
 // A submission is finished once the judge has produced a verdict. The worker
 // reports Pending -> Processing -> final, so anything else is terminal.
@@ -51,6 +65,7 @@ export default function ProblemDetailPage() {
 
   const [problem, setProblem] = useState<Problem | null>(null);
   const [language, setLanguage] = useState("javascript");
+  const [supportedLanguages, setSupportedLanguages] = useState<LanguageOption[]>(FALLBACK_LANGUAGES);
   const [code, setCode] = useState("");
   const [result, setResult] = useState<any>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -68,12 +83,25 @@ export default function ProblemDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
-    api(`/api/problems/${slug}`)
-      .then((d) => {
-        setProblem(d.problem);
-        const snippets = d.problem.code_snippets || {};
-        const langs = Object.keys(snippets);
-        const initialLang = langs.includes("javascript") ? "javascript" : langs[0] || "javascript";
+    // The judge only supports a subset of LeetCode's starter languages, so the
+    // workspace offers exactly the ones the platform can execute.
+    Promise.all([
+      api(`/api/problems/${slug}`),
+      api("/api/problems/languages"),
+    ])
+      .then(([data, languages]) => {
+        const nextProblem: Problem = data.problem;
+        const supported: LanguageOption[] = languages.languages;
+        setProblem(nextProblem);
+        setSupportedLanguages(supported);
+
+        const snippets = nextProblem.code_snippets || {};
+        const available = supported.filter((option) => snippets[option.id]);
+        const choices = available.length > 0 ? available : supported;
+        const initialLang =
+          choices.find((option) => option.id === "javascript")?.id ??
+          choices[0]?.id ??
+          "javascript";
         setLanguage(initialLang);
         setCode(snippets[initialLang] || "");
       })
@@ -175,9 +203,10 @@ export default function ProblemDetailPage() {
 
   if (!problem) {
     return (
-      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-canvas text-sm text-ink-subtle">
-        Loading problem…
-      </div>
+      <LoadingState
+        label="Loading problem…"
+        className="min-h-[calc(100vh-4rem)] justify-center bg-canvas text-ink-subtle"
+      />
     );
   }
 
@@ -186,7 +215,9 @@ export default function ProblemDetailPage() {
   const summary = result
     ? results.length === 0
       ? result.status
-      : `${passedCount}/${results.length} Test Cases Passed · ${result.status}`
+      : problem.judge_mode === "harness"
+        ? `${passedCount > 0 ? "Dataset checks passed" : "Dataset checks failed"} · ${result.status}`
+        : `${passedCount}/${results.length} Test Cases Passed · ${result.status}`
     : undefined;
 
   const verdictState = result?.status === "Accepted"
@@ -200,9 +231,13 @@ export default function ProblemDetailPage() {
       : "Queued — waiting for the judge worker…"
     : result?.status;
 
+  const withSnippets = supportedLanguages.filter((option) => problem.code_snippets?.[option.id]);
+  const editorLanguages = withSnippets.length > 0 ? withSnippets : supportedLanguages;
+
   return (
     <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-canvas">
       <ProblemWorkspaceHeader
+        id={problem.id}
         frontendId={problem.frontend_id}
         title={problem.title}
         difficulty={problem.difficulty}
@@ -223,7 +258,7 @@ export default function ProblemDetailPage() {
               )}
               <div className="flex min-h-0 flex-1 flex-col gap-3">
               <EditorPanel
-                languages={Object.keys(problem.code_snippets || {})}
+                languages={editorLanguages}
                 language={language}
                 onLanguageChange={setLanguage}
                 code={code}
@@ -240,6 +275,7 @@ export default function ProblemDetailPage() {
                 selectedCase={selectedCase}
                 onSelect={setSelectedCase}
                 summary={summary}
+                judgeMode={problem.judge_mode}
               />
               </div>
             </div>

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import type { BadgeVariant } from "@/components/ui/Badge";
 import { TableCell, TableHead, TableHeaderCell, TableShell } from "@/components/ui/Table";
+import { formatProblemNumber } from "@/lib/problemNumber";
 
 export interface ProblemListItem {
   id: number;
@@ -42,7 +43,7 @@ export default function ProblemTable({ problems }: { problems: ProblemListItem[]
         {problems.map((problem) => (
           <tr className="transition-colors hover:bg-surface-muted" key={problem.id}>
             <TableCell className="w-14 font-code text-xs text-ink-subtle">
-              {problem.frontend_id}
+              {formatProblemNumber(problem.frontend_id, problem.id)}
             </TableCell>
             <TableCell className="min-w-52">
               <Link className="font-semibold text-ink hover:text-brand" to={`/problems/${problem.slug}`}>

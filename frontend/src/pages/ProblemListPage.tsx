@@ -6,6 +6,7 @@ import ProblemFilters from "@/components/problems/ProblemFilters";
 import ProblemTable, { type ProblemListItem } from "@/components/problems/ProblemTable";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import LoadingState from "@/components/ui/LoadingState";
 import { api } from "@/lib/api";
 
 interface ProblemsResponse {
@@ -91,13 +92,17 @@ export default function ProblemListPage() {
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const hasFilters = Boolean(q || difficulty || tag);
+  const description =
+    total > 0
+      ? `${total} problems, including unrated visual challenges. Filter by difficulty or topic; supported languages vary by problem.`
+      : "Filter problems by difficulty or topic. Some challenges include visual diagrams and may support a subset of languages.";
 
   return (
     <div className="pb-6">
       <PageHeader
         eyebrow="Problem set"
         title="Pick a problem and start writing."
-        description="30 curated problems across Easy, Medium, and Hard. Filter by difficulty or topic, then run and submit in six languages."
+        description={description}
       />
 
       <ProblemFilters
@@ -133,7 +138,9 @@ export default function ProblemListPage() {
           </Button>
         </Card>
       ) : loading ? (
-        <Card className="p-5 text-sm text-ink-secondary" role="status">Loading problems…</Card>
+        <Card className="p-5">
+          <LoadingState label="Loading problems…" />
+        </Card>
       ) : problems.length === 0 ? (
         <Card className="flex flex-wrap items-center gap-4 p-5 text-sm text-ink-secondary">
           <span>No problems match your filters.</span>

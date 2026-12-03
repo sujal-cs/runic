@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { formatProblemNumber } from "@/lib/problemNumber";
 
 interface ProblemWorkspaceHeaderProps {
+  id: number;
   frontendId: string;
   title: string;
   difficulty: string;
@@ -23,6 +25,7 @@ function difficultyVariant(difficulty: string) {
 }
 
 export default function ProblemWorkspaceHeader({
+  id,
   frontendId,
   title,
   difficulty,
@@ -44,7 +47,7 @@ export default function ProblemWorkspaceHeader({
         Problems
       </Button>
       <h1 className="min-w-0 flex-1 truncate font-heading text-base font-semibold tracking-tight text-ink">
-        {frontendId}. {title}
+        {formatProblemNumber(frontendId, id)}. {title}
       </h1>
       <div className="flex shrink-0 flex-wrap items-center gap-1.5">
         <Badge variant={difficultyVariant(difficulty)}>{difficulty}</Badge>

@@ -25,6 +25,7 @@ ENV NODE_ENV=production
 COPY --from=deps /repo/node_modules ./node_modules
 COPY --from=build /repo/backend/dist ./backend/dist
 COPY --from=build /repo/backend/package.json ./backend/package.json
+COPY --from=build /repo/backend/public ./public
 WORKDIR /repo/backend
 
 FROM runtime-base AS api
